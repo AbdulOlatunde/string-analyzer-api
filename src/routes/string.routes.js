@@ -1,16 +1,17 @@
 import express from 'express';
 import {
   createString,
-  getAllStrings,
-  getStringByHash,
-  deleteStringByHash,
+  getString,
+  getStrings,
+  filterByNaturalLanguage,
+  deleteString,
 } from '../controllers/string.controller.js';
 
 const router = express.Router();
-
 router.post('/', createString);
-router.get('/', getAllStrings);
-router.get('/:hash', getStringByHash);
-router.delete('/:hash', deleteStringByHash);
+router.get('/', getStrings);
+router.get('/filter-by-natural-language', filterByNaturalLanguage);
+router.get('/:string_value', getString);
+router.delete('/:string_value', deleteString);
 
 export default router;

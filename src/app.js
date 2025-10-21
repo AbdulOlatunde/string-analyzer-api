@@ -11,7 +11,7 @@ app.use(express.json());
 app.use(cors());
 app.use(morgan('dev'));
 
-app.use('/api/strings', stringRoutes);
+app.use('/strings', stringRoutes);
 
 app.get('/', (req, res) => {
   res.send('Welcome to the String Analyzer API');
